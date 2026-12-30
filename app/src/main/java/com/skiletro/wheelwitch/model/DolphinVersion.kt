@@ -27,10 +27,10 @@ data class DolphinVersion(val year: Int, val devBuild: Int?, val hotfix: Char? =
     const val MINIMUM_YEAR = 2606
 
     /** Earliest dev build of [MINIMUM_YEAR] carrying the fixes. */
-    const val MINIMUM_DEV_BUILD = 300
+    const val MINIMUM_DEV_BUILD = 387
 
     /** Earliest stable hotfix of [MINIMUM_YEAR] carrying the fixes. */
-    const val MINIMUM_HOTFIX = "a"
+    const val MINIMUM_HOTFIX = "b"
 
     private val PATTERN = Regex("""^(\d{4})([a-z]?)(?:-(\d+))?$""")
 
