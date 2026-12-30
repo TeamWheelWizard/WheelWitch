@@ -87,7 +87,7 @@ class DolphinVersionTest {
 
   @Test
   fun `minimum version is exactly supported`() {
-    val version = DolphinVersion.parse("2606-300")!!
+    val version = DolphinVersion.parse("2606-387")!!
     assertThat(version.isAtLeastMinimum()).isTrue()
   }
 
@@ -101,16 +101,18 @@ class DolphinVersionTest {
     @JvmStatic
     fun minimumProvider(): Stream<Arguments> =
       Stream.of(
-        Arguments.of("2606-300", true),
+        Arguments.of("2606-387", true),
         Arguments.of("2606-400", true),
         Arguments.of("2607-1", true),
-        Arguments.of("2606-299", false),
+        Arguments.of("2606-386", false),
+        Arguments.of("2606-382", false),
+        Arguments.of("2606-300", false),
         Arguments.of("2606-235", false),
         Arguments.of("2407-138", false),
         Arguments.of("5.0-20132", false),
         Arguments.of("5.0-33333", false),
         Arguments.of("5.0-3333", false),
-        Arguments.of("2606a", true),
+        Arguments.of("2606a", false),
         Arguments.of("2606b", true),
         Arguments.of("2605a", false),
         Arguments.of("2606", false),
